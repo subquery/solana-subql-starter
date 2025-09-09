@@ -4,7 +4,7 @@ import {
   SolanaHandlerKind,
 } from "@subql/types-solana";
 
-const TOKEN = 'rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof';
+const TOKEN = "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof";
 
 // Can expand the Datasource processor types via the generic param
 const project: SolanaProject = {
@@ -36,14 +36,21 @@ const project: SolanaProject = {
      * If you use a rate limited endpoint, adjust the --batch-size and --workers parameters
      * These settings can be found in your docker-compose.yaml, they will slow indexing but prevent your project being rate limited
      */
-    endpoint: ["https://solana.rpc.subquery.network/public", "https://api.mainnet-beta.solana.com"],
+    endpoint: [
+      "https://solana.rpc.subquery.network/public",
+      "https://api.mainnet-beta.solana.com",
+    ],
   },
   dataSources: [
     {
       kind: SolanaDatasourceKind.Runtime,
       startBlock: 336382792,
-
-      assets: new Map([["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", { file: "./idls/tokenprogram.idl.json" }]]),
+      assets: new Map([
+        [
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          { file: "./idls/tokenprogram.idl.json" },
+        ],
+      ]),
       mapping: {
         file: "./dist/index.js",
         handlers: [
@@ -53,10 +60,7 @@ const project: SolanaProject = {
             filter: {
               programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
               discriminator: "initializeAccount",
-              accounts: [
-                null,
-                [TOKEN],
-              ],
+              accounts: [null, [TOKEN]],
             },
           },
           {
@@ -65,10 +69,7 @@ const project: SolanaProject = {
             filter: {
               programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
               discriminator: "initializeAccount2",
-              accounts: [
-                null,
-                [TOKEN],
-              ],
+              accounts: [null, [TOKEN]],
             },
           },
           {
@@ -77,10 +78,7 @@ const project: SolanaProject = {
             filter: {
               programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
               discriminator: "initializeAccount3",
-              accounts: [
-                null,
-                [TOKEN],
-              ],
+              accounts: [null, [TOKEN]],
             },
           },
           {
@@ -89,10 +87,7 @@ const project: SolanaProject = {
             filter: {
               programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
               discriminator: "transferChecked",
-              accounts: [
-                null,
-                [TOKEN],
-              ]
+              accounts: [null, [TOKEN]],
             },
           },
           /* The below filters greatly decrease performance because theres no way to filter by token */

@@ -1,8 +1,7 @@
-import { atob } from "abab";
-
-if (!global.atob) {
-  global.atob = atob as any;
-}
+// Pollyfill TextEncoder and TextDecoder for the sandbox environment which is needed by @solana/kit
+import { TextDecoder, TextEncoder } from "text-encoding";
+global.TextEncoder = TextEncoder;
+global.TextDecoder = TextDecoder;
 
 //Exports all handler functions
 export * from "./mappings/mappingHandlers";
