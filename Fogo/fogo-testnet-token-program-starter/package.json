@@ -1,0 +1,36 @@
+{
+  "name": "fogo-testnet-token-program",
+  "version": "0.0.1",
+  "description": "This project can be use as a starting point for developing your new Fogo SubQuery project",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "subql build",
+    "codegen": "subql codegen",
+    "start:docker": "docker-compose pull && docker-compose up --remove-orphans",
+    "dev": "subql codegen && subql build && docker-compose pull && docker-compose up --remove-orphans",
+    "prepack": "rm -rf dist && npm run build",
+    "test": "subql build && subql-node-solana test"
+  },
+  "homepage": "https://github.com/subquery/solana-subql-starter",
+  "repository": "github:subquery/solana-subql-starter",
+  "files": [
+    "dist",
+    "schema.graphql",
+    "project.yaml"
+  ],
+  "author": "SubQuery Team",
+  "license": "MIT",
+  "dependencies": {
+    "@solana/kit": "^3.0.2",
+    "@subql/common-solana": "^1.1.0",
+    "@types/node-fetch": "latest",
+    "text-encoding": "^0.7.0"
+  },
+  "devDependencies": {
+    "@subql/cli": "^5.9.0",
+    "@subql/testing": "latest",
+    "@types/text-encoding": "^0.0.40",
+    "typescript": "latest"
+  },
+  "packageManager": "yarn@3.8.1+sha512.8cfec856814c797ccb480703ca5270824327fac5abce240835e2699e01732229fd22bbeb1bb87047a0069f7698be9b2e3d9a926e6046e851faa9908fdacdeacf"
+}
